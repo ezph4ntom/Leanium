@@ -106,17 +106,19 @@ def main():
         t = rd(p); n = ren(t.replace('PRODUCT_NAME "Helium"', 'PRODUCT_NAME "Leanium"').replace(GUID_OLD, GUID_NEW))
         write(p, n, t, a.dry)
 
-    # 4a. installer file name: Leanium-<version>-x64-installer.exe (was helium_<version>_x64-installer.exe)
+    # 4a. output file names: Leanium-<version>-x64-installer.exe, -mini-installer.exe and -windows.zip (were
+    #     helium_<version>_x64-...). The zip's top folder follows its file name (filescfg.py uses the stem).
     #     Helium 0.22 moved this from package.py into scripts/installer.py.
     p = repo / "scripts/installer.py"
     if not p.exists():
         p = repo / "package.py"
     if p.exists():
-        t = rd(p)
-        n = t.replace("output_dir / f'helium_{version}_{target_cpu}-installer.exe'",
-                      "output_dir / f'Leanium-{version}-{target_cpu}-installer.exe'")
-        if n == t and "f'Leanium-{version}-{target_cpu}-installer.exe'" not in t:
-            print(f"WARNING: {p.name} changed upstream; the installer keeps Helium's file name")
+        t = n = rd(p)
+        for kind in ("installer.exe", "mini-installer.exe", "windows.zip"):
+            new = "output_dir / f'Leanium-{version}-{target_cpu}-" + kind + "'"
+            n = n.replace("output_dir / f'helium_{version}_{target_cpu}-" + kind + "'", new)
+            if new not in n:
+                print(f"WARNING: {p.name} changed upstream; the {kind} keeps Helium's file name")
         write(p, n, t, a.dry)
 
     # 4b. Windows fix: 7-Zip can create symlinks that raise "Access is denied" in the merge step
