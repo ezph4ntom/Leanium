@@ -36,7 +36,7 @@ In an **administrator** *Developer Command Prompt for VS 2022*:
 mkdir C:\h && cd /d C:\h
 git clone --recurse-submodules https://github.com/imputnet/helium-windows.git
 cd helium-windows
-git checkout --recurse-submodules 0.22.2.1
+git checkout --recurse-submodules 0.22.7.1
 git clone https://github.com/ezph4ntom/Leanium.git leanium
 ```
 

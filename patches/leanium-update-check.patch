@@ -1,6 +1,6 @@
 --- a/chrome/browser/ui/webui/help/BUILD.gn
 +++ b/chrome/browser/ui/webui/help/BUILD.gn
-@@ -71,6 +71,19 @@
+@@ -64,6 +64,19 @@
        ]
      } else if (!enable_winsparkle) {
        sources = [ "version_updater_basic.cc" ]
@@ -22,11 +22,7 @@
  
 --- a/chrome/browser/ui/webui/help/version_updater_basic.cc
 +++ b/chrome/browser/ui/webui/help/version_updater_basic.cc
-@@ -5,11 +5,174 @@
- #include <memory>
- #include <string>
- 
-+#include "build/build_config.h"
+@@ -9,7 +9,169 @@
  #include "chrome/browser/ui/webui/help/version_updater.h"
  #include "chrome/browser/upgrade_detector/upgrade_detector.h"
  
@@ -58,7 +54,7 @@
 +#endif  // BUILDFLAG(IS_WIN)
 +
  namespace {
- 
++
 +#if BUILDFLAG(IS_WIN)
 +
 +// Leanium: there is no automatic updater (Helium's would install Helium), so
@@ -193,12 +189,11 @@
 +};
 +
 +#else  // BUILDFLAG(IS_WIN)
-+
+ 
  // Bare bones implementation just checks if a new version is ready.
  class VersionUpdaterBasic : public VersionUpdater {
-  public:
-@@ -27,9 +190,19 @@
-   }
+@@ -32,9 +194,19 @@
+ #endif
  };
  
 +#endif  // BUILDFLAG(IS_WIN)

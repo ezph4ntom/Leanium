@@ -89,6 +89,20 @@ def main():
             n = n.replace('L"Helium"', 'L"Leanium"')
         write(p, n, t, a.dry)
 
+    # 2b. Helium 0.22.7 moved the files its patches used to add into helium-chromium/chromium/ (utils/mount.py
+    #     copies them into the source tree during preparation). Rename them like the patch hunks above.
+    for p in sorted((hc / "chromium").rglob("*")) if (hc / "chromium").is_dir() else []:
+        if not p.is_file() or p.is_symlink():
+            continue
+        try:
+            t = rd(p)
+        except UnicodeDecodeError:  # images and other binary files
+            continue
+        n = ren(t)
+        if p.name == "winsparkle_glue.cc":  # was in glue.patch
+            n = n.replace('L"Helium"', 'L"Leanium"')
+        write(p, n, t, a.dry)
+
     # 3. i18n text + name substitution
     for p in [hc / "i18n/source.gen.json"] + sorted((hc / "i18n/translations").glob("*.json")):
         if p.exists():

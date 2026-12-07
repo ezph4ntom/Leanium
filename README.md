@@ -49,7 +49,7 @@ It installs **next to** Helium under its own name, icon and profile, so you can 
 Each release lists a SHA-256 checksum. To verify your download in PowerShell:
 
 ```powershell
-Get-FileHash .\Leanium-0.22.2.1-x64-installer.exe
+Get-FileHash .\Leanium-0.22.7.1-x64-installer.exe
 ```
 
 ## What is different from Helium
@@ -108,7 +108,7 @@ In short (Windows x64, Visual Studio 2022, Python 3.12, about 60 GB free disk an
 ```bat
 git clone --recurse-submodules https://github.com/imputnet/helium-windows.git
 cd helium-windows
-git checkout --recurse-submodules 0.22.2.1
+git checkout --recurse-submodules 0.22.7.1
 git clone https://github.com/ezph4ntom/Leanium.git leanium
 py -3.12 leanium\scripts\apply.py . --assets leanium\assets\branding
 py -3.12 build.py

@@ -3,6 +3,18 @@
 Leanium versions follow the Helium release they are built from. A rebuild of the same Helium
 version gets a suffix, for example `0.21.3.1-r2`.
 
+## 0.22.7.1
+
+Based on Helium 0.22.7.1 (Chromium 158.0.8127.107). Newer Chromium with its security fixes
+(Chromium 158.0.8127.88 and .107 fixed 230 security bugs, 22 of them Critical, among them bugs in
+Passkeys and Autofill).
+
+- Brings Helium's changes since 0.22.2.1, such as the new settings menu and tab strip, and the
+  optional *clear data on exit* settings (all off by default; saved passwords are not among them).
+- Leanium's look, built-in password manager, About-page update notice and branding are unchanged.
+- Scripts: `apply.py` supports Helium 0.22.7's new layout, where Helium's own files live in
+  `helium-chromium/chromium/`; the About-page update check patch was rebuilt for it.
+
 ## 0.22.2.1
 
 Based on Helium 0.22.2.1 (Chromium 158.0.8127.36). Newer Chromium with its security fixes.
