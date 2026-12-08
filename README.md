@@ -28,7 +28,7 @@ extra to install.
 It installs **next to** Helium under its own name, icon and profile, so you can keep both.
 
 <p align="center">
-  <img src="ui-screenshots/window.png" alt="Leanium window: one purple top bar with pill-shaped tabs, the page as a rounded card" width="760">
+  <img src="ui-screenshots/window.png" alt="Leanium window: one purple top bar with separate, softly rounded tabs, the page as a rounded card" width="760">
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ Get-FileHash .\Leanium-0.22.7.1-x64-installer.exe
 | *Autofill and passwords* in Settings | Hidden | Shown |
 | Passwords in the main menu | – | *⋮ → Password Manager* |
 | Top bar | Tabs and toolbar in two rows | One row (compact layout) |
-| Tabs | Rounded active tab, separator lines | Pill-shaped tabs, no separators |
+| Tabs | Rounded tabs (8 px corners), separator lines | Squarer separate tabs (6 px corners), no separators |
 | Page | 3 px gap, small corners | Floats as a card: 8 px gap, 12 px corners |
 | Colours | Grey | Purple accent from the cup logo (#B048C4) |
 | New-tab page | Shortcuts only | Cup logo, search box (your default engine), shortcuts |

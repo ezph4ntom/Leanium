@@ -3,6 +3,17 @@
 Leanium versions follow the Helium release they are built from. A rebuild of the same Helium
 version gets a suffix, for example `0.21.3.1-r2`.
 
+## 0.22.7.1-r2
+
+Same browser as 0.22.7.1 (Helium 0.22.7.1, Chromium 158.0.8127.107) with a new tab shape.
+
+- Tabs are squarer: rounded rectangles with 6 px corners instead of pills. They stay separate shapes
+  with no separator lines, and narrow tabs get smaller corners.
+- Unchanged and checked: the close button (×) shows on the active tab, and on any other tab only while
+  the mouse is over it, where it can be clicked; tab colours follow the theme chosen in *Settings →
+  Appearance*, and the default is still Leanium's purple.
+- The About page does not announce this rebuild, because its version number is still 0.22.7.1.
+
 ## 0.22.7.1
 
 Based on Helium 0.22.7.1 (Chromium 158.0.8127.107). Newer Chromium with its security fixes
