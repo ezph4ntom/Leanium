@@ -3,6 +3,19 @@
 Leanium versions follow the Helium release they are built from. A rebuild of the same Helium
 version gets a suffix, for example `0.21.3.1-r2`.
 
+## 0.23.1.1
+
+Based on Helium 0.23.1.1 (Chromium 159.0.8154.58). Newer Chromium with its security fixes (Chrome 159
+was reported to fix 273 security bugs, 6 of them Critical); use this instead of 0.22.7.1.
+
+- Brings Helium's changes since 0.22.7.1, such as cheaper rounded page corners and a prompt before
+  Widevine (DRM video) is installed and used.
+- Leanium's look (including the squarer tabs of 0.22.7.1-r2), built-in password manager, About-page
+  update notice and branding are unchanged.
+- Patches rebuilt for Chromium 159: *Autofill and passwords* in Settings (the settings menu and main
+  page are now `.html.ts` files), the "passwords are local only" note, the purple accent theme and the
+  new-tab page (its voice/Lens setting moved to `ntp_load_time_data.cc`).
+
 ## 0.22.7.1-r2
 
 Same browser as 0.22.7.1 (Helium 0.22.7.1, Chromium 158.0.8127.107) with a new tab shape.

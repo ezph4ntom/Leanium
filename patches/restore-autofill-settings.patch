@@ -1,23 +1,22 @@
---- a/chrome/browser/resources/settings/settings_menu/settings_menu.html
-+++ b/chrome/browser/resources/settings/settings_menu/settings_menu.html
-@@ -15,6 +15,14 @@
-           <span class="menu-label">$i18n{peoplePageTitle}</span>
-           <cr-ripple></cr-ripple>
-         </a>
-+        <a role="menuitem" id="autofill" href="/autofill"
-+            @click="${this.onAutofillClick_}"
-+            class="cr-nav-menu-item"
-+            ?hidden="${this.shouldHideMenuItem_(this.pageVisibility_?.yourSavedInfo)}">
-+          <cr-icon icon="settings:password-manager"></cr-icon>
-+          <span class="menu-label">$i18n{autofillPageTitle}</span>
-+          <cr-ripple></cr-ripple>
-+        </a>
-         <a role="menuitem" id="appearance" href="/appearance"
-             ?hidden="${this.shouldHideMenuItem_(this.pageVisibility_?.appearance)}"
-             class="cr-nav-menu-item">
+--- a/chrome/browser/resources/settings/settings_menu/settings_menu.html.ts
++++ b/chrome/browser/resources/settings/settings_menu/settings_menu.html.ts
+@@ -35,6 +35,13 @@
+         <cr-ripple></cr-ripple>
+       </a>
+     `}
++    <a role="menuitem" id="autofill" href="/autofill"
++        @click="${this.onAutofillClick_}" class="cr-nav-menu-item" ?hidden="${
++            this.shouldHideMenuItem_(this.pageVisibility_?.yourSavedInfo)}">
++      <cr-icon icon="settings:password-manager"></cr-icon>
++      <span class="menu-label">$i18n{autofillPageTitle}</span>
++      <cr-ripple></cr-ripple>
++    </a>
+     <a role="menuitem" id="appearance" href="/appearance"
+         ?hidden="${this.shouldHideMenuItem_(this.pageVisibility_?.appearance)}"
+         class="cr-nav-menu-item">
 --- a/chrome/browser/resources/settings/route.ts
 +++ b/chrome/browser/resources/settings/route.ts
-@@ -219,6 +219,29 @@
+@@ -256,6 +256,29 @@
      r.FONTS = r.APPEARANCE.createChild('/fonts');
    }
  
@@ -47,9 +46,9 @@
    if (visibility.privacy !== false) {
      r.PRIVACY = r.BASIC.createSection(
          '/privacy', 'privacy', loadTimeData.getString('privacyPageTitle'));
---- a/chrome/browser/resources/settings/settings_main/settings_main.html
-+++ b/chrome/browser/resources/settings/settings_main/settings_main.html
-@@ -29,7 +29,7 @@
+--- a/chrome/browser/resources/settings/settings_main/settings_main.html.ts
++++ b/chrome/browser/resources/settings/settings_main/settings_main.html.ts
+@@ -51,7 +51,7 @@
      </div>
    ` : ''}
  
@@ -66,5 +65,5 @@
    $: {
 +    autofill: HTMLLinkElement,
      menu: CrMenuSelectorElement,
-     people: HTMLLinkElement,
    };
+ }

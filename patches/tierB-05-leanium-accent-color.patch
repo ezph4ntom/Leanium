@@ -1,6 +1,6 @@
 --- a/chrome/browser/themes/theme_service.cc
 +++ b/chrome/browser/themes/theme_service.cc
-@@ -330,8 +330,28 @@
+@@ -332,8 +332,28 @@
    registry->RegisterBooleanPref(prefs::kBrowserFollowsSystemThemeColors,
                                  BUILDFLAG(IS_CHROMEOS));
    registry->RegisterStringPref(prefs::kSavedLocalTheme, "");
@@ -29,9 +29,9 @@
  ThemeService::ThemeService(Profile* profile, const ThemeHelper& theme_helper)
      : profile_(profile),
        theme_helper_(theme_helper),
-@@ -346,10 +366,24 @@
- void ThemeService::Init() {
-   theme_helper_->DCheckCalledOnValidSequence();
+@@ -400,10 +420,24 @@
+ #endif
+   }
  
 -  if (profile_->IsNewProfile() && !UsingPolicyTheme() &&
 -      !profile_->GetPrefs()->HasPrefPath(prefs::kCurrentThemeID) &&
@@ -58,7 +58,7 @@
    }
  
    InitFromPrefs();
-@@ -474,12 +508,20 @@
+@@ -532,12 +566,20 @@
      return;
    }
  
