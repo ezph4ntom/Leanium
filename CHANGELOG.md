@@ -3,6 +3,26 @@
 Leanium versions follow the Helium release they are built from. A rebuild of the same Helium
 version gets a suffix, for example `0.21.3.1-r2`.
 
+## 0.23.4.1
+
+Based on Helium 0.23.4.1 (Chromium 159.0.8154.112). Newer Chromium with its security fixes (Chrome
+159.0.8154.107 was reported to fix 236 security bugs, 22 of them Critical); use this instead of 0.23.1.1.
+
+- **Leanium now keeps Helium's own look.** It only changes the name, the cup logo and the built-in
+  password manager. Helium's tabs (with their separator lines), layout, colours and new-tab page are
+  back. The five look patches (page card, one-row layout, squarer tabs, purple accent, new-tab page)
+  are kept, unused, in `patches/optional/` in case they are wanted again.
+- Existing profiles keep the settings the old look saved: if the colour stays purple, choose
+  *Settings → Appearance → Reset to default*; the one-row layout can be changed there too. Saved
+  passwords are not affected.
+- Brings Helium's changes since 0.23.1.1, such as clearer contrast for toggles and tabs, a selected-tab
+  outline in high-contrast mode, page preloading turned off, and blank new tabs that stay in their
+  container.
+- Built-in password manager, *Autofill and passwords* in Settings, *⋮ → Password Manager*, the
+  "passwords are local only" note, the About-page update notice and the branding are unchanged.
+- Build scripts: `scripts/update_src.py` understands the wildcard lines Helium 0.23 added to its
+  resource list.
+
 ## 0.23.1.1
 
 Based on Helium 0.23.1.1 (Chromium 159.0.8154.58). Newer Chromium with its security fixes (Chrome 159

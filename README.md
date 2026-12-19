@@ -5,8 +5,8 @@
 # Leanium
 
 A rebranded build of the [Helium](https://github.com/imputnet/helium) browser, based on Helium,
-with Chromium's built-in password manager turned back on and a calmer, Zen-style look
-(horizontal tabs).
+with Chromium's built-in password manager turned back on. Apart from its name and cup logo it
+looks just like Helium.
 
 [![Latest release](https://img.shields.io/github/v/release/ezph4ntom/Leanium?label=release&color=a94bc4)](https://github.com/ezph4ntom/Leanium/releases/latest)
 [![Licence](https://img.shields.io/github/license/ezph4ntom/Leanium?color=555)](LICENSE)
@@ -28,11 +28,11 @@ extra to install.
 It installs **next to** Helium under its own name, icon and profile, so you can keep both.
 
 <p align="center">
-  <img src="ui-screenshots/window.png" alt="Leanium window: one purple top bar with separate, softly rounded tabs, the page as a rounded card" width="760">
+  <img src="ui-screenshots/window.png" alt="Leanium window: Helium's own look with the Leanium name and cup icon" width="760">
 </p>
 
 <p align="center">
-  <img src="ui-screenshots/new-tab-page.png" alt="New-tab page with the cup logo, a search box and shortcuts" width="374">
+  <img src="ui-screenshots/new-tab-page.png" alt="New-tab page" width="374">
   <img src="ui-screenshots/menu-password-manager.png" alt="Main menu with Password Manager" width="150">
   <img src="ui-screenshots/setup-page.png" alt="First-run setup page in Leanium colours" width="374">
 </p>
@@ -49,7 +49,7 @@ It installs **next to** Helium under its own name, icon and profile, so you can 
 Each release lists a SHA-256 checksum. To verify your download in PowerShell:
 
 ```powershell
-Get-FileHash .\Leanium-0.23.1.1-x64-installer.exe
+Get-FileHash .\Leanium-0.23.4.1-x64-installer.exe
 ```
 
 ## What is different from Helium
@@ -59,19 +59,15 @@ Get-FileHash .\Leanium-0.23.1.1-x64-installer.exe
 | Password manager | Disabled by policy | Enabled, saving on by default |
 | *Autofill and passwords* in Settings | Hidden | Shown |
 | Passwords in the main menu | – | *⋮ → Password Manager* |
-| Top bar | Tabs and toolbar in two rows | One row (compact layout) |
-| Tabs | Rounded tabs (8 px corners), separator lines | Squarer separate tabs (6 px corners), no separators |
-| Page | 3 px gap, small corners | Floats as a card: 8 px gap, 12 px corners |
-| Colours | Grey | Purple accent from the cup logo (#B048C4) |
-| New-tab page | Shortcuts only | Cup logo, search box (your default engine), shortcuts |
 | Name, icon, installer, setup page | Helium | Leanium (cup logo, Leanium colours) |
 | Internal pages | `helium://settings` | `leanium://settings` |
 | Install IDs and profile | Helium's | Separate, so both can be installed side by side |
 
-The layout, colours and *Frameless mode* (hide the toolbar until you hover the top edge) can be
-changed in *Settings → Appearance*. Everything else (the privacy defaults, the built-in uBlock
-Origin) comes from Helium unchanged. A before/after comparison is in
-[`ui-screenshots/before-after.png`](ui-screenshots/before-after.png).
+Everything else comes from Helium unchanged: the look (tabs, layout, colours, new-tab page), the
+privacy defaults and the built-in uBlock Origin. The layout, colours and *Frameless mode* can be
+changed in *Settings → Appearance*. Up to 0.23.1.1 Leanium had its own look (purple accent, one-row
+layout, squarer tabs, a new-tab page with the cup); those patches are kept, unused, in
+[`patches/optional/`](patches/optional).
 
 ## Good to know
 
@@ -108,7 +104,7 @@ In short (Windows x64, Visual Studio 2022, Python 3.12, about 60 GB free disk an
 ```bat
 git clone --recurse-submodules https://github.com/imputnet/helium-windows.git
 cd helium-windows
-git checkout --recurse-submodules 0.23.1.1
+git checkout --recurse-submodules 0.23.4.1
 git clone https://github.com/ezph4ntom/Leanium.git leanium
 py -3.12 leanium\scripts\apply.py . --assets leanium\assets\branding
 py -3.12 build.py

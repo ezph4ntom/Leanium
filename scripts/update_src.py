@@ -89,9 +89,14 @@ def copy_changed(listing, res_dir, dst_root):
         parts = line.split()
         if not parts or parts[0].startswith("#"): continue
         if len(parts) != 2: raise ValueError(f"line {n} of {listing} is invalid")
-        s, d = res_dir / parts[0], dst_root / parts[1]
-        if d.exists() and d.read_bytes() == s.read_bytes(): kept += 1; continue
-        shutil.copyfile(s, d); copied += 1; print("copied", parts[0], "->", parts[1])
+        s = res_dir / parts[0]
+        # Since Helium 0.23 a target may be a glob ("default_*_percent/autofill/**/*.png"); expand it
+        # the way helium-chromium/utils/replace_resources.py does.
+        dests = sorted(dst_root.glob(parts[1])) if "*" in parts[1] else [dst_root / parts[1]]
+        if not dests: raise ValueError(f"line {n} of {listing}: no files match {parts[1]}")
+        for d in dests:
+            if d.exists() and d.read_bytes() == s.read_bytes(): kept += 1; continue
+            shutil.copyfile(s, d); copied += 1; print("copied", parts[0], "->", d.relative_to(dst_root))
     return copied, kept
 
 total_copied = total_kept = 0
